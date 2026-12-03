@@ -29,6 +29,11 @@ jobs:
               with:
                   cache-registries: "true"
 
+            # Only labs whose directory is also a package (lab2) have both files.
+            - name: Run package tests
+              if: hashFiles('Project.toml') != '' && hashFiles('test/runtests.jl') != ''
+              run: julia --project=. -e 'import Pkg; Pkg.test()'
+
             - name: Run notebooks
               env:
                   ALLOW_CELL_ERRORS: "true"
